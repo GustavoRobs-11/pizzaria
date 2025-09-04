@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumo do Pedido</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: red;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+        }
+
+        h1 {
+           font-size: x-large;
+            font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            color: yellow;
+            font-size: 50px;
+        }
+
+        .pedido {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: orange;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            font-size: 30px;
+        }
+
+        .pedido-item {
+            margin-bottom: 10px;
+        }
+
+        .total {
+            font-weight: bold;
+            font-size: 25px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Resumo do Pedido</h1>
+    <div class="pedido" id="resumoPedido">
+        <!-- Itens do pedido serão inseridos aqui -->
+    </div>
+
+    <script>
+        function getParametrosURL() {
+            const params = new URLSearchParams(window.location.search);
+            const nome = decodeURIComponent(params.get('nome') || 'Cliente');
+            const pizza = decodeURIComponent(params.get('pizza') || '');  
+            const extras = params.getAll('extras'); // Pode ter múltiplos
+            const precoTotal = params.get('precoTotal') || '0.00';
+
+            return { nome, pizza, extras, precoTotal };
+        }
+
+        function mostrarPedido() {
+            const resumo = document.getElementById('resumoPedido');
+            const { nome, pizza, extras, precoTotal } = getParametrosURL();
+
+            let html = `<div class="pedido-item"><strong>Nome:</strong> {nome}</div>`;
+            html += `<div class="pedido-item"><strong>Pizza:</strong> ${pizza}</div>`;
+
+            if(extras.length > 0){
+                html += `<div class="pedido-item"><strong>Extras:</strong> ${extras.join(', ')}</div>`;
+            } else {
+                html += `<div class="pedido-item"><strong>Extras:</strong> Nenhum</div>`;
+            }
+
+            html += `<div class="total">Total: R$ ${precoTotal}</div>`;
+
+            resumo.innerHTML = html;
+        }
+
+        mostrarPedido();
+    </script>
+
+</body>
+</html>

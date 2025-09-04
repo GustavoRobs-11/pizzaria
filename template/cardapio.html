@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: red;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+        }
+
+        h1 {
+           font-size: x-large;
+            font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            color: yellow;
+            font-size: 50px;
+        }
+
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: yellow;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            font-size: 30px;
+        }
+
+        .menu-item {
+            margin-bottom: 15px;
+        }
+
+        label {
+            margin-left: 8px;
+        }
+
+        select, input[type="text"] {
+            padding: 5px;
+            margin-top: 5px;
+            width: 100%;
+        }
+
+        button{
+        font-size: x-large;
+        font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        color: yellow;
+        background-color: red;
+        border: 2px solid black;
+        border-radius: 15px;
+    }
+    button:hover{
+        scale: 1.1;
+        cursor: pointer;
+        background-color: green;
+        color: white;
+    }
+    </style>
+</head>
+<body>
+
+    <h1>Cardápio</h1>
+    <form id="cardapioForm" action="/pedido" method="get">
+        <div class="menu-item">
+            <strong>Escolha a Pizza:</strong>
+            <select name="pizza" id="pizza">
+                <option value="Mussarela" data-preco="15.00">Mussarela - R$15,00</option>
+                <option value="Portuguesa" data-preco="30.00">Portuguesa - R$30,00</option>
+                <option value="Calabresa" data-preco="35.00">Calabresa - R$35,00</option>
+                <option value="Calamussa" data-preco="50.00">Calamussa - R$50,00</option>
+            </select>
+        </div>
+
+        <div class="menu-item">
+            <strong>Extras:</strong><br>
+            <input type="checkbox" name="extras" value="Bacon" data-preco="5.00" id="bacon">
+            <label for="bacon">Bacon - R$5,00</label><br>
+            <input type="checkbox" name="extras" value="Ovo" data-preco="3.00" id="ovo">
+            <label for="ovo">Ovo - R$3,00</label><br>
+            <input type="checkbox" name="extras" value="Queijo extra" data-preco="4.00" id="queijo">
+            <label for="queijo">Queijo Extra - R$4,00</label><br>
+            <input type="checkbox" name="extras" value="Cebola" data-preco="2.00" id="cebola">
+            <label for="cebola">Cebola - R$2,00</label>
+        </div>
+
+        <div class="menu-item">
+            <strong>Seu nome:</strong><br>
+            <input type="text" name="nome" placeholder="Digite seu nome" required>
+        </div>
+
+        <input type="hidden" name="precoTotal" id="precoTotal" value="0">
+
+        <button type="submit">Enviar Pedido</button>
+    </form>
+
+    <script>
+        const form = document.getElementById('cardapioForm');
+        const precoTotalInput = document.getElementById('precoTotal');
+
+        form.addEventListener('submit', function(event) {
+            let total = 0;
+
+            // Pega preço da pizza
+            const pizza = document.getElementById('pizza');
+            total += parseFloat(pizza.selectedOptions[0].dataset.preco);
+
+            // Pega preço dos extras selecionados
+            const extras = document.querySelectorAll('input[name="extras"]:checked');
+            extras.forEach(extra => {
+                total += parseFloat(extra.dataset.preco);
+            });
+
+            // Define o valor total no input hidden
+            precoTotalInput.value = total.toFixed(2);
+        });
+    </script>
+
+</body>
+</html>

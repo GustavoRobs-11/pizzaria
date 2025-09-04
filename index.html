@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donalds King</title>
+</head>
+<style>
+    body{
+        background-color: red;
+    }
+    section{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+    }
+    h1{
+        font-size: x-large;
+        font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        color: yellow;
+    }
+    button{
+        font-size: x-large;
+        font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        color: red;
+        background-color: yellow;
+        border: 2px solid black;
+        border-radius: 15px;
+    }
+    button:hover{
+        scale: 1.1;
+        cursor: pointer;
+        background-color: green;
+        color: white;
+    }
+</style>
+<body>
+    <section>
+        <h1>Pizzaria</h1>
+         <button id="cardapio" onclick="irParaCardapio()">Compre aqui</button>
+
+    <script>
+        function irParaCardapio() {
+            window.location.href = `/cardapio?`;
+        }
+    </script>
+    </section>
+</body>
+</html>
